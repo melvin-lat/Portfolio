@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melvin Aldwin Lat | Portfolio</title>
+  <meta name="description" content="Portfolio of Melvin Lat, an IT professional moving into cloud and data engineering on AWS.">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121b2e;
+      --line: #223152;
+      --text: #e6edf7;
+      --muted: #9fb0cc;
+      --accent: #38d6c4;
+      --accent2: #6aa8ff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* scroll progress bar */
+    #progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      z-index: 100;
+    }
+
+    /* navigation */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6vw;
+      background: rgba(11, 18, 32, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo { font-weight: 700; letter-spacing: 0.5px; }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; transition: color .2s; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* hero */
+    .hero {
+      position: relative; min-height: 88vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 0 6vw; overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(70px); opacity: .35;
+      animation: float 12s ease-in-out infinite;
+    }
+    .blob.one { width: 360px; height: 360px; background: var(--accent); top: 8%; right: 8%; }
+    .blob.two { width: 300px; height: 300px; background: var(--accent2); bottom: 6%; left: 4%; animation-delay: -5s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -40px) scale(1.12); }
+    }
+    .hero > *:not(.blob) { position: relative; z-index: 1; }
+    .hello { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; }
+    .hero h1 {
+      font-size: clamp(2.6rem, 8vw, 5rem); margin: 8px 0; line-height: 1.1;
+      background: linear-gradient(90deg, var(--text), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .role { font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--muted); min-height: 2.2em; }
+    .cursor { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: middle; animation: blink 1s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .tagline { max-width: 560px; color: var(--muted); }
+    .buttons { margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px; border-radius: 999px; font-weight: 600;
+      border: 1px solid var(--accent); transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .btn.primary { background: var(--accent); color: #06231f; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(56, 214, 196, .25); text-decoration: none; }
+    .btn.ghost { color: var(--accent); }
+
+    /* sections */
+    section { padding: 80px 6vw; max-width: 1000px; margin: 0 auto; }
+    h2 { font-size: 1.9rem; margin: 0 0 28px; }
+    h2::after {
+      content: ""; display: block; width: 56px; height: 4px; margin-top: 10px;
+      border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    /* timeline */
+    .timeline { border-left: 2px solid var(--line); padding-left: 26px; }
+    .item { position: relative; margin-bottom: 28px; }
+    .item::before {
+      content: ""; position: absolute; left: -35px; top: 6px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 5px rgba(56, 214, 196, .18);
+    }
+    .item h3 { margin: 0; font-size: 1.1rem; }
+    .item .where { color: var(--accent2); }
+    .item .when { color: var(--muted); font-size: .9rem; }
+
+    /* cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 22px; transition: transform .25s, border-color .25s, box-shadow .25s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+    .card h3 { margin-top: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      padding: 7px 16px; border-radius: 999px; background: var(--card);
+      border: 1px solid var(--line); color: var(--text); font-size: .92rem;
+      transition: border-color .2s, color .2s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    footer { text-align: center; color: var(--muted); padding: 40px 20px; border-top: 1px solid var(--line); }
+
+    @media (max-width: 640px) { nav ul { gap: 14px; } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+
+  <nav>
+    <div class="logo">melvin<span>.</span>lat</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="hello">Hello, I'm</div>
+    <h1>Melvin Lat</h1>
+    <div class="role"><span id="typed"></span><span class="cursor"></span></div>
+    <p class="tagline">Based in Melbourne. I'm moving from IT support and teaching into cloud and data engineering on AWS.</p>
+    <div class="buttons">
+      <a class="btn primary" href="#experience">See my experience</a>
+      <a class="btn ghost" href="https://github.com/melvin-lat" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section id="about" class="reveal">
+    <h2>About me</h2>
+    <p>I have worked in IT system support and taught college students, and I am now building my skills in AWS cloud and data engineering. I enjoy solving problems, explaining technical ideas clearly, and learning by building real things.</p>
+  </section>
+
+  <section id="experience" class="reveal">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="item">
+        <h3>AWS Cloud &amp; Data Engineering Trainee</h3>
+        <div class="where">Nex Digital World</div>
+        <div class="when">Sept 2023 – Present</div>
+      </div>
+      <div class="item">
+        <h3>System Support II</h3>
+        <div class="where">United Graphic Expression Corporation</div>
+        <div class="when">Jan 2019 – Jun 2023</div>
+      </div>
+      <div class="item">
+        <h3>College Lecturer</h3>
+        <div class="where">Batangas State University</div>
+        <div class="when">2015 – 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <h2>Education</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Advanced Diploma of IT</h3>
+        <p>Albright Institute of Business and Language<br><span style="color:var(--muted)">2024 – 2026</span></p>
+      </div>
+      <div class="card">
+        <h3>BS Computer Engineering</h3>
+        <p>STI College Lipa</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="focus" class="reveal">
+    <h2>Focus areas</h2>
+    <div class="tags">
+      <span class="tag">AWS</span>
+      <span class="tag">Cloud Engineering</span>
+      <span class="tag">Data Engineering</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">IT Support</span>
+      <span class="tag">Teaching &amp; Training</span>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>This portfolio website</h3>
+        <p>My first website: the code is stored on GitHub and hosted with AWS Amplify.</p>
+        <a href="https://github.com/melvin-lat/Portfolio" target="_blank" rel="noopener">View the code &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Contact</h2>
+    <p>Find my work on GitHub: <a href="https://github.com/melvin-lat" target="_blank" rel="noopener">github.com/melvin-lat</a></p>
+  </section>
+
+  <footer>&copy; <span id="year"></span> Melvin Lat. Built with GitHub and AWS.</footer>
+
+  <script>
+    // typing effect
+    var roles = ["Cloud & Data Engineering Trainee", "AWS Learner", "IT Support Professional", "Former College Lecturer"];
+    var typed = document.getElementById("typed");
+    var r = 0, c = 0, deleting = false;
+    function type() {
+      var word = roles[r];
+      typed.textContent = word.substring(0, c);
+      if (!deleting && c < word.length) { c++; setTimeout(type, 70); }
+      else if (!deleting) { deleting = true; setTimeout(type, 1400); }
+      else if (c > 0) { c--; setTimeout(type, 35); }
+      else { deleting = false; r = (r + 1) % roles.length; setTimeout(type, 300); }
+    }
+    type();
+
+    // fade in sections on scroll
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+    // scroll progress bar
+    window.addEventListener("scroll", function () {
+      var h = document.documentElement;
+      var pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById("progress").style.width = pct + "%";
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
